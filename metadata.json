@@ -1,0 +1,6 @@
+{
+  "name": "KalaVastra",
+  "description": "Premium Hindi & English Indian clothing storefront with cinematic intro, UPI & COD checkout, order tracking, and mobile-friendly owner dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

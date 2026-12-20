@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-paper: #F7F4EF;
+  --color-gold: #B8893B;
+  --color-gold-deep: #966D2B;
+  --color-charcoal: #141414;
+  --color-surface-dark: #1A1A1A;
+  --font-display-en: "Playfair Display", Georgia, serif;
+  --font-display-hi: "Noto Serif Devanagari", "Hind", serif;
+  --font-body: "Hind", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  html[lang="hi"] .font-display {
+    font-family: var(--font-display-hi);
+    line-height: 1.38;
+  }
+
+  html[lang="en"] .font-display {
+    font-family: var(--font-display-en);
+    line-height: 1.15;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Cinematic Intro Keyframes (compositor-only: transform & opacity) */
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes letterboxTopOpen {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes letterboxBottomOpen {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes letterRise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUpSlow {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(184, 137, 59, 0.42), 0 0 22px rgba(184, 137, 59, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(184, 137, 59, 0), 0 0 32px rgba(184, 137, 59, 0.36);
+  }
+}
+
+@keyframes loadingBarSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes cartBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.32);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-ken-burns {
+  animation: kenBurnsDrift 14s ease-out forwards;
+}
+
+.intro-letterbox-top {
+  animation: letterboxTopOpen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.intro-letterbox-bottom {
+  animation: letterboxBottomOpen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.intro-letter {
+  opacity: 0;
+  display: inline-block;
+  animation: letterRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intro-fade-up {
+  opacity: 0;
+  animation: fadeUpSlow 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intro-gold-btn {
+  animation: goldPulse 2.8s ease-in-out infinite;
+}
+
+.loading-sweep {
+  animation: loadingBarSweep 1.3s ease-in-out infinite;
+}
+
+.cart-badge-bounce {
+  animation: cartBounce 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-enter {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-enter {
+  animation: slideInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.check-pop {
+  animation: checkPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal category chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus visible accessible ring */
+:focus-visible {
+  outline: 2px solid #B8893B;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-ken-burns,
+  .intro-letterbox-top,
+  .intro-letterbox-bottom,
+  .intro-letter,
+  .intro-fade-up,
+  .intro-gold-btn,
+  .loading-sweep,
+  .cart-badge-bounce,
+  .drawer-enter,
+  .sheet-enter,
+  .check-pop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean print slip mode */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-order-slip,
+  #printable-order-slip * {
+    visibility: visible;
+  }
+  #printable-order-slip {
+    position: fixed;
+    inset: 0;
+    background: white !important;
+    color: black !important;
+    padding: 24px !important;
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing product item displayed in the storefront catalog and managed by the store owner.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "descriptionEn": { "type": "string", "maxLength": 1200 },
+        "descriptionHi": { "type": "string", "maxLength": 1600 },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sizes": { "type": "array" },
+        "stock": { "type": "number" },
+        "images": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameHi", "price", "categoryId", "sizes", "stock", "images", "active", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category shown as filter buttons in the storefront.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "order": { "type": "number" }
+      },
+      "required": ["nameEn", "nameHi", "order"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Public storefront configuration including branding, intro media, UPI details, contact info, and delivery rules.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brandNameHi": { "type": "string", "maxLength": 80 },
+        "taglineEn": { "type": "string", "maxLength": 140 },
+        "taglineHi": { "type": "string", "maxLength": 180 },
+        "estLabelEn": { "type": "string", "maxLength": 60 },
+        "estLabelHi": { "type": "string", "maxLength": 80 },
+        "introImageUrl": { "type": "string", "maxLength": 200000 },
+        "introVideoUrl": { "type": "string", "maxLength": 500 },
+        "logoUrl": { "type": "string", "maxLength": 200000 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "shopPhone": { "type": "string", "maxLength": 20 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "shopAddress": { "type": "string", "maxLength": 300 },
+        "deliveryCharge": { "type": "number" },
+        "freeDeliveryAbove": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "taglineEn", "taglineHi", "upiId", "shopPhone", "whatsappNumber", "shopAddress", "deliveryCharge"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order record containing PII (name, phone, address, UTR) visible only to the verified store owner.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^ORD-[0-9]{6}-[0-9]{4}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "customerName": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "phone": { "type": "string", "pattern": "^[6-9][0-9]{9}$" },
+        "address": { "type": "object" },
+        "items": { "type": "array" },
+        "itemsTotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["online", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pay_on_delivery", "paid_pending_verification", "verified"] },
+        "utr": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["new", "confirmed", "shipped", "delivered", "cancelled"] },
+        "ownerNote": { "type": "string", "maxLength": 500 },
+        "trackingKey": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["orderId", "createdAt", "updatedAt", "customerName", "phone", "address", "items", "itemsTotal", "deliveryCharge", "total", "paymentMethod", "paymentStatus", "utr", "status", "ownerNote", "trackingKey"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII status mirror keyed by orderId_phone so customers can track their own order without exposing any PII or listing orders.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^ORD-[0-9]{6}-[0-9]{4}$" },
+        "status": { "type": "string", "enum": ["new", "confirmed", "shipped", "delivered", "cancelled"] },
+        "paymentMethod": { "type": "string", "enum": ["online", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pay_on_delivery", "paid_pending_verification", "verified"] },
+        "total": { "type": "number" },
+        "itemsCount": { "type": "number" },
+        "itemsSummary": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "status", "paymentMethod", "paymentStatus", "total", "itemsCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable active clothing catalog; full CRUD by verified admin; tightly constrained stock deduction during checkout transaction."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable clothing categories; write access restricted to verified admin."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Storefront public configuration document at settings/main; write access restricted to verified admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders containing PII. Guest create allowed with strict validation; get, list, update, delete strictly restricted to verified admin."
+    },
+    "/order_tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup keyed by orderId_phone. Exact get allowed; list strictly forbidden; admin updates in sync with orders."
+    }
+  }
+}
